@@ -358,7 +358,7 @@ with st.sidebar:
     st.subheader("🗺️ Pengaturan Peta")
     map_tile_style = st.radio(
         "Tema Peta Dasar",
-        options=["CartoDB Dark Matter (Malam/Kontras)", "OpenStreetMap (Terang)", "Esri World Imagery (Satelit)"],
+        options=["OpenStreetMap (Terang)", "Esri World Imagery (Satelit)"],
         index=0,
     )
 
@@ -409,10 +409,7 @@ with col_map:
     )
 
     # Tentukan tile peta
-    if "Dark" in map_tile_style:
-        tiles = "CartoDB dark_matter"
-        attr = "&copy; OpenStreetMap &copy; CartoDB"
-    elif "Satelit" in map_tile_style:
+    if "Satelit" in map_tile_style:
         tiles = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
         attr = "Tiles &copy; Esri"
     else:
