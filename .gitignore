@@ -8,3 +8,5 @@ env/
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
+.vscode/
+pyrefly.toml
