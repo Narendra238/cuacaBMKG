@@ -12,11 +12,11 @@ import re
 import requests
 
 CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wilayah_full.csv")
-CSV_SOURCE_URL = "https://raw.githubusercontent.com/kodewilayah/permendagri-72-2019/main/dist/base.csv"
+SQL_SOURCE_URL = "https://raw.githubusercontent.com/cahyadsn/wilayah/master/db/wilayah.sql"
 
-# Titik referensi kota/kabupaten di seluruh kepulauan Indonesia untuk marker awal peta & fallback koordinat
+# Titik referensi kota/kabupaten di seluruh kepulauan Indonesia (38 Provinsi) untuk marker peta & fallback koordinat
 KOTA_REFERENSI_PETA = [
-    {"nama": "Sabang", "provinsi": "Aceh", "adm4": "11.72.01.2001", "lat": 5.8897, "lon": 95.3164},
+    {"nama": "Sabang", "provinsi": "Aceh", "adm4": "11.72.01.2004", "lat": 5.8897, "lon": 95.3164},
     {"nama": "Banda Aceh", "provinsi": "Aceh", "adm4": "11.71.01.2001", "lat": 5.5540, "lon": 95.3175},
     {"nama": "Medan", "provinsi": "Sumatera Utara", "adm4": "12.71.01.1001", "lat": 3.5752, "lon": 98.6888},
     {"nama": "Padang", "provinsi": "Sumatera Barat", "adm4": "13.71.01.1001", "lat": -0.9634, "lon": 100.3547},
@@ -25,8 +25,8 @@ KOTA_REFERENSI_PETA = [
     {"nama": "Jambi", "provinsi": "Jambi", "adm4": "15.71.01.1001", "lat": -1.6101, "lon": 103.5820},
     {"nama": "Bengkulu", "provinsi": "Bengkulu", "adm4": "17.71.01.1001", "lat": -3.8168, "lon": 102.3154},
     {"nama": "Palembang", "provinsi": "Sumatera Selatan", "adm4": "16.71.01.1001", "lat": -2.9909, "lon": 104.7458},
-    {"nama": "Pangkalpinang", "provinsi": "Kep. Bangka Belitung", "adm4": "19.71.01.1001", "lat": -2.1316, "lon": 106.1169},
-    {"nama": "Bandar Lampung", "provinsi": "Lampung", "adm4": "18.71.01.1001", "lat": -5.3822, "lon": 105.2580},
+    {"nama": "Pangkalpinang", "provinsi": "Kep. Bangka Belitung", "adm4": "19.71.01.1004", "lat": -2.1316, "lon": 106.1169},
+    {"nama": "Bandar Lampung", "provinsi": "Lampung", "adm4": "18.71.01.1003", "lat": -5.3822, "lon": 105.2580},
     {"nama": "Serang", "provinsi": "Banten", "adm4": "36.73.01.1001", "lat": -6.1200, "lon": 106.1503},
     {"nama": "Jakarta Pusat", "provinsi": "DKI Jakarta", "adm4": "31.71.01.1001", "lat": -6.1764, "lon": 106.8267},
     {"nama": "Bandung", "provinsi": "Jawa Barat", "adm4": "32.73.01.1001", "lat": -6.8673, "lon": 107.5897},
@@ -39,9 +39,9 @@ KOTA_REFERENSI_PETA = [
     {"nama": "Surabaya", "provinsi": "Jawa Timur", "adm4": "35.78.01.1001", "lat": -7.3347, "lon": 112.6951},
     {"nama": "Malang", "provinsi": "Jawa Timur", "adm4": "35.73.01.1001", "lat": -7.9422, "lon": 112.6468},
     {"nama": "Denpasar", "provinsi": "Bali", "adm4": "51.71.01.1001", "lat": -8.7058, "lon": 115.2229},
-    {"nama": "Mataram", "provinsi": "Nusa Tenggara Barat", "adm4": "52.71.01.1001", "lat": -8.5762, "lon": 116.0825},
+    {"nama": "Mataram", "provinsi": "Nusa Tenggara Barat", "adm4": "52.71.01.1004", "lat": -8.5762, "lon": 116.0825},
     {"nama": "Kupang", "provinsi": "Nusa Tenggara Timur", "adm4": "53.71.01.1001", "lat": -10.1846, "lon": 123.5624},
-    {"nama": "Pontianak", "provinsi": "Kalimantan Barat", "adm4": "61.71.01.1001", "lat": -0.0448, "lon": 109.3379},
+    {"nama": "Pontianak", "provinsi": "Kalimantan Barat", "adm4": "61.71.01.1002", "lat": -0.0448, "lon": 109.3379},
     {"nama": "Palangka Raya", "provinsi": "Kalimantan Tengah", "adm4": "62.71.01.1001", "lat": -2.2089, "lon": 113.9248},
     {"nama": "Banjarmasin", "provinsi": "Kalimantan Selatan", "adm4": "63.71.01.1001", "lat": -3.3396, "lon": 114.5901},
     {"nama": "Samarinda", "provinsi": "Kalimantan Timur", "adm4": "64.72.01.1001", "lat": -0.5736, "lon": 117.1636},
@@ -49,27 +49,32 @@ KOTA_REFERENSI_PETA = [
     {"nama": "Tarakan", "provinsi": "Kalimantan Utara", "adm4": "65.71.01.1001", "lat": 3.3144, "lon": 117.5791},
     {"nama": "Manado", "provinsi": "Sulawesi Utara", "adm4": "71.71.01.1001", "lat": 1.5310, "lon": 124.8442},
     {"nama": "Gorontalo", "provinsi": "Gorontalo", "adm4": "75.71.01.1001", "lat": 0.5335, "lon": 123.0413},
-    {"nama": "Palu", "provinsi": "Sulawesi Tengah", "adm4": "72.71.01.1001", "lat": -0.8917, "lon": 119.8707},
-    {"nama": "Mamuju", "provinsi": "Sulawesi Barat", "adm4": "76.02.01.1001", "lat": -2.6778, "lon": 118.8872},
+    {"nama": "Palu", "provinsi": "Sulawesi Tengah", "adm4": "72.71.01.1004", "lat": -0.8917, "lon": 119.8707},
+    {"nama": "Mamuju", "provinsi": "Sulawesi Barat", "adm4": "76.02.01.1002", "lat": -2.6778, "lon": 118.8872},
     {"nama": "Makassar", "provinsi": "Sulawesi Selatan", "adm4": "73.71.01.1001", "lat": -5.1588, "lon": 119.4063},
-    {"nama": "Kendari", "provinsi": "Sulawesi Tenggara", "adm4": "74.71.01.1001", "lat": -3.9675, "lon": 122.5150},
+    {"nama": "Kendari", "provinsi": "Sulawesi Tenggara", "adm4": "74.71.01.1005", "lat": -3.9675, "lon": 122.5150},
     {"nama": "Ternate", "provinsi": "Maluku Utara", "adm4": "82.71.01.1001", "lat": 0.7893, "lon": 127.3624},
-    {"nama": "Ambon", "provinsi": "Maluku", "adm4": "81.71.01.1001", "lat": -3.7131, "lon": 128.1636},
-    {"nama": "Sorong", "provinsi": "Papua Barat Daya", "adm4": "92.71.01.1001", "lat": -0.8762, "lon": 131.2558},
+    {"nama": "Ambon", "provinsi": "Maluku", "adm4": "81.71.01.2001", "lat": -3.7131, "lon": 128.1636},
+    {"nama": "Sorong", "provinsi": "Papua Barat Daya", "adm4": "96.71.01.1001", "lat": -0.8762, "lon": 131.2558},
     {"nama": "Manokwari", "provinsi": "Papua Barat", "adm4": "92.02.12.1001", "lat": -0.8615, "lon": 134.0620},
+    {"nama": "Nabire", "provinsi": "Papua Tengah", "adm4": "94.01.01.1001", "lat": -3.3667, "lon": 135.4964},
+    {"nama": "Wamena", "provinsi": "Papua Pegunungan", "adm4": "95.01.01.1001", "lat": -4.0970, "lon": 138.9513},
     {"nama": "Jayapura", "provinsi": "Papua", "adm4": "91.71.01.1001", "lat": -2.5337, "lon": 140.7181},
-    {"nama": "Merauke", "provinsi": "Papua Selatan", "adm4": "91.01.01.1001", "lat": -8.4932, "lon": 140.4018},
+    {"nama": "Merauke", "provinsi": "Papua Selatan", "adm4": "93.01.01.1002", "lat": -8.4932, "lon": 140.4018},
 ]
 
 
 def ensure_csv_exists() -> None:
-    """Mengunduh file CSV kode wilayah seluruh Indonesia jika belum ada di folder proyek."""
+    """Mengunduh file CSV kode wilayah 38 Provinsi seluruh Indonesia jika belum ada di folder proyek."""
     if os.path.exists(CSV_PATH) and os.path.getsize(CSV_PATH) > 100000:
         return
-    resp = requests.get(CSV_SOURCE_URL, timeout=25)
+    resp = requests.get(SQL_SOURCE_URL, timeout=25)
     resp.raise_for_status()
-    with open(CSV_PATH, "w", encoding="utf-8") as f:
-        f.write(resp.text)
+    rows = re.findall(r"\('([0-9.]+)',\s*'((?:[^']|'')+)'\)", resp.text)
+    with open(CSV_PATH, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        for code, name in rows:
+            writer.writerow([code, name.replace("''", "'")])
 
 
 def load_wilayah_database() -> dict:

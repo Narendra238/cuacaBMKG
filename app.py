@@ -168,9 +168,14 @@ def fetch_bmkg_forecast(adm4_code: str) -> tuple[dict | None, str | None]:
         parts = code.split(".")
         if len(parts) == 4:
             prefix = ".".join(parts[:3])
-            for suffix in ("1001", "2001", "1002", "2002", "1003", "2003", "2004", "2005"):
-                alt_code = f"{prefix}.{suffix}"
-                if alt_code != code:
+            sibling_codes = [d["adm4"] for d in wilayah_db["desa_list"] if d["adm3"] == prefix][:6]
+            candidates = sibling_codes + [
+                f"{prefix}.{s}" for s in ("1001", "2001", "1002", "2002", "1003", "2003", "1004", "2005")
+            ]
+            seen = {code}
+            for alt_code in candidates:
+                if alt_code not in seen:
+                    seen.add(alt_code)
                     data = _try_fetch_adm4(alt_code)
                     if data:
                         return data, None

@@ -18,7 +18,7 @@ Anda dapat langsung mencoba dan mengakses dashboard ini melalui browser tanpa pe
 
    - Menggunakan Folium dengan dua pilihan tema peta dasar: *OpenStreetMap (Terang)* dan *Esri World Imagery (Satelit)*.
    - Mendukung klik bebas di titik koordinat mana saja pada peta untuk mendeteksi wilayah desa/kelurahan terdekat dan langsung memuat prakiraan cuacanya.
-2. **Database Lengkap 83.442 Wilayah Desa/Kelurahan (Sabang - Merauke)**
+2. **Database Lengkap 83.762 Wilayah Desa/Kelurahan (38 Provinsi, Sabang - Merauke)**
 
    - Mencakup seluruh kode wilayah administrasi tingkat I (Provinsi), tingkat II (Kabupaten/Kota), tingkat III (Kecamatan), hingga tingkat IV (Desa/Kelurahan / `adm4`).
    - Dilengkapi fitur pencarian cepat berdasarkan nama desa, kecamatan, kabupaten/kota (misalnya mengetik `karangpucung`, `sabang`, atau `merauke`), serta navigasi filter berjenjang.
@@ -42,7 +42,7 @@ Anda dapat langsung mencoba dan mengakses dashboard ini melalui browser tanpa pe
 ```text
 cuacaBMKG/
 ├── app.py                  # Aplikasi utama dashboard Streamlit
-├── wilayah_data.py         # Modul indeks pencarian 83.442 wilayah & reverse geocoding klik peta
+├── wilayah_data.py         # Modul indeks pencarian 83.762 wilayah & reverse geocoding klik peta
 ├── weather_animations.py   # Komponen visualisasi & animasi kondisi cuaca (HTML5 Canvas/CSS)
 ├── wilayah_full.csv        # Database kode wilayah administrasi Indonesia (adm1 - adm4)
 ├── requirements.txt        # Daftar pustaka Python yang dibutuhkan
