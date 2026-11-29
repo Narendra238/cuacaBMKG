@@ -4,6 +4,12 @@ Dashboard interaktif berbasis **Python** dan **Streamlit** untuk memantau prakir
 
 Proyek ini bersifat **Open Source (Non-Paten)** dan dikembangkan oleh **Muhammad Narendra Hawari**. Siapa pun dipersilakan dengan senang hati untuk mengakses, mempelajari, menggunakan, maupun mengembangkan kode di dalam repositori ini.
 
+## Akses Demo Langsung (Live Web App)
+
+Anda dapat langsung mencoba dan mengakses dashboard ini melalui browser tanpa perlu instalasi di:
+
+- **Live Dashboard**: [https://cuacaindonesiabagiannaren.streamlit.app/](https://cuacaindonesiabagiannaren.streamlit.app/)
+
 ---
 
 ## Fitur Utama
