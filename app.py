@@ -1,7 +1,7 @@
 """
 Dashboard Prakiraan Cuaca BMKG Indonesia (Sabang - Merauke)
 Menampilkan peta interaktif Indonesia, pencarian seluruh desa/kelurahan (83.000+ kode adm4),
-animasi kondisi cuaca dinamis, serta grafik prakiraan 3 hari ke depan dengan tampilan bersih.
+animasi kondisi cuaca dinamis, serta grafik prakiraan 3 hari ke depan.
 """
 
 import time
@@ -144,7 +144,7 @@ wilayah_db = get_wilayah_db()
 # PENGAMBILAN DATA API BMKG DENGAN CACHING 1 JAM
 # ---------------------------------------------------------------------------
 def _try_fetch_adm4(adm4_code: str) -> dict | None:
-    url = f"https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4={adm4_code.strip()}"
+    url = f"https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4={adm4_code.strip()}"#API dari BMKG
     headers = {
         "Accept": "application/json",
         "User-Agent": "BMKG-Streamlit-Weather-Dashboard/1.0",
@@ -202,7 +202,7 @@ def flatten_forecasts(api_payload: dict) -> list[dict]:
 # SESSION STATE
 # ---------------------------------------------------------------------------
 if "selected_adm4" not in st.session_state:
-    st.session_state.selected_adm4 = "33.01.12.2005"  # Karangpucung, Cilacap
+    st.session_state.selected_adm4 = "33.01.12.2005"  # Karangpucung, Cilacap[Contoh Aja]
 if "clicked_coords" not in st.session_state:
     st.session_state.clicked_coords = None
 if "distance_from_click" not in st.session_state:
@@ -526,7 +526,7 @@ with col_anim:
 
 
 # ---------------------------------------------------------------------------
-# JADWAL PRAKIRAAN PER 3 JAM
+# JADWAL PRAKIRAAN PER 3 JAM [PREDIKSI]
 # ---------------------------------------------------------------------------
 st.divider()
 st.subheader(f"Jadwal Prakiraan Cuaca Per 3 Jam — {lokasi_info.get('desa')}, {lokasi_info.get('kotkab')}")
@@ -566,7 +566,7 @@ st.markdown("".join(cards_html), unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
-# GRAFIK & TABEL DATA PRAKIRAAN
+# GRAFIK & TABEL DATA PRAKIRAAN[PREDIKSI]
 # ---------------------------------------------------------------------------
 st.subheader("Grafik Tren & Data Prakiraan")
 

@@ -1,7 +1,7 @@
 """
 Komponen Visualisasi & Animasi Cuaca Dinamis (HTML5 Canvas + CSS3)
 Menampilkan latar animasi cuaca (hujan, petir, awan bergerak, langit siang/malam)
-dengan tata letak teks yang bersih, formal, dan informatif tanpa dekorasi/ikon berlebihan.
+dengan tata letak teks yang bersih, formal, dan informatif.
 """
 
 import urllib.parse
@@ -25,39 +25,39 @@ def classify_weather_scene(weather_desc: str, weather_code: int, local_datetime_
     is_twilight = hour in (5, 6, 17, 18)
 
     if "petir" in desc_lower or weather_code in (95, 97):
-        condition = "thunderstorm"
+        condition = "thunderstorm"#petir
         rain_count = 170
         cloud_count = 6
     elif "lebat" in desc_lower or weather_code in (63, 65, 81, 82):
-        condition = "heavy_rain"
+        condition = "heavy_rain"#hujan lebat
         rain_count = 150
         cloud_count = 6
     elif "sedang" in desc_lower or weather_code in (61,):
-        condition = "moderate_rain"
+        condition = "moderate_rain"#hujan sedang
         rain_count = 100
         cloud_count = 5
     elif "hujan" in desc_lower or weather_code in (60, 80, 51, 53):
-        condition = "light_rain"
+        condition = "light_rain"#hujan ringan
         rain_count = 55
         cloud_count = 4
     elif "kabut" in desc_lower or "kabur" in desc_lower or "asap" in desc_lower or weather_code in (10, 45, 48):
-        condition = "fog"
+        condition = "fog"#kabut
         rain_count = 0
         cloud_count = 4
     elif "berawan tebal" in desc_lower or weather_code in (4,):
-        condition = "overcast"
+        condition = "overcast"#berawan tebal
         rain_count = 0
         cloud_count = 6
     elif "cerah berawan" in desc_lower or weather_code in (1, 2):
-        condition = "partly_cloudy"
+        condition = "partly_cloudy"#cerah berawan
         rain_count = 0
         cloud_count = 3
     elif "berawan" in desc_lower or weather_code in (3,):
-        condition = "cloudy"
+        condition = "cloudy"#berawan
         rain_count = 0
         cloud_count = 5
     else:
-        condition = "clear"
+        condition = "clear"#cerah
         rain_count = 0
         cloud_count = 1
 
@@ -91,7 +91,7 @@ def classify_weather_scene(weather_desc: str, weather_code: int, local_datetime_
 
 def build_animated_weather_html(lokasi: dict, forecast: dict, distance_km: float | None = None) -> str:
     """
-    Menghasilkan HTML + Canvas animasi cuaca dengan teks informatif yang bersih tanpa ikon berlebihan.
+    Menghasilkan HTML + Canvas animasi cuaca dengan teks informatif.
     """
     weather_desc = forecast.get("weather_desc", "Cerah Berawan")
     weather_desc_en = forecast.get("weather_desc_en", "")
